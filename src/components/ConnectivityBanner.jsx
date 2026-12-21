@@ -1,26 +1,29 @@
+import { CircleAlert } from 'lucide-react';
 import { useConnectivity } from '../hooks/useConnectivity';
 import { checkNow } from '../services/connectivity';
 
 const MESSAGES = {
-  offline: 'You are offline. Features will be unavailable until your connection is restored.',
-  unreachable: 'Cannot reach the server. Please check your connection and retry.',
+  offline: 'You are offline.',
+  unreachable: 'Cannot reach the server.',
 };
 
 const ConnectivityBanner = () => {
   const status = useConnectivity();
   if (status === 'online') return null;
   return (
-    <div className="fixed inset-0 z-[100] grid place-items-center bg-slate-950/20 px-4 py-6">
-      <div
-        role="status"
-        aria-live="polite"
-        className="w-full max-w-md rounded-xl bg-amber-500 px-5 py-4 text-center text-sm text-white shadow-xl sm:px-7 sm:py-6"
+    <div className="flex items-center justify-center gap-2 border-b border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950 sm:gap-3 sm:text-sm">
+      <CircleAlert aria-hidden="true" className="h-4 w-4 shrink-0 text-amber-700" />
+      <span role="status" aria-live="polite" className="whitespace-nowrap">
+        <span className="font-semibold">{MESSAGES[status]}</span>
+        <span className="hidden sm:inline"> Check your connection and try again.</span>
+      </span>
+      <button
+        type="button"
+        onClick={checkNow}
+        className="shrink-0 whitespace-nowrap border-amber-300 px-2 py-1 font-semibold text-amber-900 hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:ring-offset-1"
       >
-        <p>{MESSAGES[status]}</p>
-        <button type="button" onClick={checkNow} className="mt-3 rounded-md border border-white/70 px-4 py-2 font-semibold hover:bg-amber-600 focus:outline-none focus:ring-2 focus:ring-white">
-          Retry now
-        </button>
-      </div>
+        Retry now
+      </button>
     </div>
   );
 };
